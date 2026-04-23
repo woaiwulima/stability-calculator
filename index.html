@@ -11,7 +11,7 @@
   <h1>📊 光钟稳定度计算器</h1>
   <p class="subtitle">Allan Deviation Stability Calculator · 运行率修正版</p>
 
-  <!-- Module 1: Predictor -->
+  <!-- Module 1: Predictor + Plot -->
   <div class="module">
     <div class="module-title">🔮 Module 1: 已知秒稳预测未来</div>
     
@@ -25,7 +25,26 @@
       <input type="number" id="dutyCycle" placeholder="如 80 表示 80%" step="any" value="80" min="1" max="100">
     </div>
     
-    <div class="info-box">
+    <!-- Axis range controls inside Module 1 -->
+    <div class="axis-range" style="margin-bottom:12px">
+      <div class="axis-range-item">
+        <label>纵轴下限 (σ_y min)</label>
+        <input type="number" id="yAxisMin" value="1e-18" step="any">
+      </div>
+      <div class="axis-range-item">
+        <label>纵轴上限 (σ_y max)</label>
+        <input type="number" id="yAxisMax" value="1e-12" step="any">
+      </div>
+    </div>
+    
+    <!-- Plot inside Module 1 -->
+    <svg id="plotSvg" class="plot-svg" viewBox="0 0 340 220" style="margin-bottom:4px"></svg>
+    <div style="display:flex;gap:16px;font-size:0.7rem;color:var(--text-muted)">
+      <span><span style="color:#10b981">━━</span> σ_y(τ) 趋势</span>
+      <span><span style="color:#8b5cf6">- -</span> 10⁻¹⁸ 目标</span>
+    </div>
+    
+    <div class="info-box" style="margin-top:12px">
       📌 公式: σ_y(τ_wall) = σ₁s / √(τ_wall × d)
       <br>τ_eff = τ_wall × d (有效积分时间)
     </div>
@@ -39,14 +58,13 @@
     <!-- Dynamic Time Entries -->
     <div style="margin-top:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <span style="font-size:0.8rem;color:var(--text-muted)">自定义时间点</span>
+        <span style="font-size:0.8rem;color:var(--text-muted)">自定义时间点预测</span>
         <button onclick="addTimeEntry()" style="background:var(--primary);border:none;color:white;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer">+ 添加</button>
       </div>
       <div id="timeEntries" class="dynamic-predictions">
-        <!-- Default entries -->
         <div class="prediction-entry">
-          <input type="number" class="num-input" value="1" min="1" onchange="updatePredictions()">
-          <select onchange="updatePredictions()">
+          <input type="number" class="num-input" value="1" min="0.1" step="0.1">
+          <select>
             <option value="3600" selected>Hour</option>
             <option value="86400">Day</option>
             <option value="604800">Week</option>
@@ -56,8 +74,8 @@
           <span class="pred-eff" id="effTau-0">—</span>
         </div>
         <div class="prediction-entry">
-          <input type="number" class="num-input" value="1" min="1" onchange="updatePredictions()">
-          <select onchange="updatePredictions()">
+          <input type="number" class="num-input" value="1" min="0.1" step="0.1">
+          <select>
             <option value="3600">Hour</option>
             <option value="86400" selected>Day</option>
             <option value="604800">Week</option>
@@ -67,8 +85,8 @@
           <span class="pred-eff" id="effTau-1">—</span>
         </div>
         <div class="prediction-entry">
-          <input type="number" class="num-input" value="1" min="1" onchange="updatePredictions()">
-          <select onchange="updatePredictions()">
+          <input type="number" class="num-input" value="1" min="0.1" step="0.1">
+          <select>
             <option value="3600">Hour</option>
             <option value="86400">Day</option>
             <option value="604800" selected>Week</option>
@@ -81,7 +99,7 @@
     </div>
   </div>
 
-  <!-- Module 2: Reverse Calculator -->
+  <!-- Module 2: Reverse Calculator (unchanged) -->
   <div class="module">
     <div class="module-title">🔙 Module 2: 倒推系统指标</div>
     
@@ -141,30 +159,6 @@
     <button class="add-machine-btn" onclick="clearMachines()" style="border-style:solid;margin-top:4px">清除对比</button>
     
     <div id="machineResults" style="margin-top:12px"></div>
-  </div>
-
-  <!-- Log-Log Plot -->
-  <div class="plot-container">
-    <div class="plot-title">📈 σ_y vs τ 双对数图 (1/√τ 趋势线)</div>
-    
-    <!-- Y-axis range controls -->
-    <div class="axis-range" style="margin-bottom:12px">
-      <div class="axis-range-item">
-        <label>纵轴下限 (σ_y min)</label>
-        <input type="number" id="yAxisMin" value="1e-18" step="any" onchange="updatePlot()">
-      </div>
-      <div class="axis-range-item">
-        <label>纵轴上限 (σ_y max)</label>
-        <input type="number" id="yAxisMax" value="1e-12" step="any" onchange="updatePlot()">
-      </div>
-    </div>
-    
-    <svg id="plotSvg" class="plot-svg" viewBox="0 0 340 220"></svg>
-    <div style="display:flex;gap:16px;margin-top:8px;font-size:0.7rem;color:var(--text-muted)">
-      <span><span style="color:#10b981">━━</span> 你的光钟</span>
-      <span><span style="color:#f59e0b">┅┅</span> 对比光钟</span>
-      <span><span style="color:#8b5cf6">- -</span> 10⁻¹⁸ 目标</span>
-    </div>
   </div>
 
   <!-- Navigation Footer -->
