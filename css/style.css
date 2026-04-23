@@ -204,6 +204,10 @@ input[type="number"]:focus, select:focus {
   fill: var(--text-muted);
 }
 
+.tick-label sup {
+  font-size: 7px;
+}
+
 /* Axis Range Controls */
 .axis-range {
   display: grid;
