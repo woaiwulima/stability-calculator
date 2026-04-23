@@ -28,7 +28,6 @@
     <div class="info-box">
       📌 公式: σ_y(τ_wall) = σ₁s / √(τ_wall × d)
       <br>τ_eff = τ_wall × d (有效积分时间)
-      <div id="effTimeInfo" style="margin-top:4px"></div>
     </div>
     
     <div class="result-card">
@@ -37,27 +36,47 @@
       <div class="result-unit">σ_y(1s)</div>
     </div>
     
-    <div class="prediction-table">
-      <div class="prediction-row">
-        <div>
-          <div class="prediction-label">1 Hour</div>
-          <div class="prediction-time">3,600 s → <span class="eff-time" id="effTau-1-Hour">—</span></div>
-        </div>
-        <div class="prediction-value" id="pred-1-Hour">—</div>
+    <!-- Dynamic Time Entries -->
+    <div style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:0.8rem;color:var(--text-muted)">自定义时间点</span>
+        <button onclick="addTimeEntry()" style="background:var(--primary);border:none;color:white;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer">+ 添加</button>
       </div>
-      <div class="prediction-row">
-        <div>
-          <div class="prediction-label">1 Day</div>
-          <div class="prediction-time">86,400 s → <span class="eff-time" id="effTau-1-Day">—</span></div>
+      <div id="timeEntries" class="dynamic-predictions">
+        <!-- Default entries -->
+        <div class="prediction-entry">
+          <input type="number" class="num-input" value="1" min="1" onchange="updatePredictions()">
+          <select onchange="updatePredictions()">
+            <option value="3600" selected>Hour</option>
+            <option value="86400">Day</option>
+            <option value="604800">Week</option>
+            <option value="2592000">Month</option>
+          </select>
+          <span class="pred-result" id="pred-0">—</span>
+          <span class="pred-eff" id="effTau-0">—</span>
         </div>
-        <div class="prediction-value" id="pred-1-Day">—</div>
-      </div>
-      <div class="prediction-row">
-        <div>
-          <div class="prediction-label">1 Week</div>
-          <div class="prediction-time">604,800 s → <span class="eff-time" id="effTau-1-Week">—</span></div>
+        <div class="prediction-entry">
+          <input type="number" class="num-input" value="1" min="1" onchange="updatePredictions()">
+          <select onchange="updatePredictions()">
+            <option value="3600">Hour</option>
+            <option value="86400" selected>Day</option>
+            <option value="604800">Week</option>
+            <option value="2592000">Month</option>
+          </select>
+          <span class="pred-result" id="pred-1">—</span>
+          <span class="pred-eff" id="effTau-1">—</span>
         </div>
-        <div class="prediction-value" id="pred-1-Week">—</div>
+        <div class="prediction-entry">
+          <input type="number" class="num-input" value="1" min="1" onchange="updatePredictions()">
+          <select onchange="updatePredictions()">
+            <option value="3600">Hour</option>
+            <option value="86400">Day</option>
+            <option value="604800" selected>Week</option>
+            <option value="2592000">Month</option>
+          </select>
+          <span class="pred-result" id="pred-2">—</span>
+          <span class="pred-eff" id="effTau-2">—</span>
+        </div>
       </div>
     </div>
   </div>
@@ -73,12 +92,15 @@
     
     <div class="input-group">
       <label>达到目标所需时间</label>
-      <select id="targetDuration">
-        <option value="1h">1 Hour</option>
-        <option value="1d">1 Day</option>
-        <option value="1w" selected>1 Week</option>
-        <option value="1m">1 Month</option>
-      </select>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="number" id="targetMultiplier" value="1" min="0.1" step="0.1" style="width:70px;text-align:center">
+        <select id="targetDuration" style="flex:1">
+          <option value="3600">Hour(s)</option>
+          <option value="86400">Day(s)</option>
+          <option value="604800" selected>Week(s)</option>
+          <option value="2592000">Month(s)</option>
+        </select>
+      </div>
     </div>
     
     <div class="input-group">
@@ -124,6 +146,19 @@
   <!-- Log-Log Plot -->
   <div class="plot-container">
     <div class="plot-title">📈 σ_y vs τ 双对数图 (1/√τ 趋势线)</div>
+    
+    <!-- Y-axis range controls -->
+    <div class="axis-range" style="margin-bottom:12px">
+      <div class="axis-range-item">
+        <label>纵轴下限 (σ_y min)</label>
+        <input type="number" id="yAxisMin" value="1e-18" step="any" onchange="updatePlot()">
+      </div>
+      <div class="axis-range-item">
+        <label>纵轴上限 (σ_y max)</label>
+        <input type="number" id="yAxisMax" value="1e-12" step="any" onchange="updatePlot()">
+      </div>
+    </div>
+    
     <svg id="plotSvg" class="plot-svg" viewBox="0 0 340 220"></svg>
     <div style="display:flex;gap:16px;margin-top:8px;font-size:0.7rem;color:var(--text-muted)">
       <span><span style="color:#10b981">━━</span> 你的光钟</span>

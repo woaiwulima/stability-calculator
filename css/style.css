@@ -204,6 +204,30 @@ input[type="number"]:focus, select:focus {
   fill: var(--text-muted);
 }
 
+/* Axis Range Controls */
+.axis-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.axis-range-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.axis-range-item label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.axis-range-item input {
+  padding: 6px 8px;
+  font-size: 0.85rem;
+}
+
 /* Machine Comparison */
 .machine-card {
   background: var(--bg-input);
@@ -318,6 +342,44 @@ input[type="number"]:focus, select:focus {
 .add-machine-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
+}
+
+/* Dynamic Prediction Rows */
+.dynamic-predictions {
+  margin-top: 12px;
+}
+
+.prediction-entry {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.prediction-entry .num-input {
+  width: 60px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.prediction-entry select {
+  width: 80px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+}
+
+.prediction-entry .pred-result {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--success);
+  min-width: 80px;
+}
+
+.prediction-entry .pred-eff {
+  font-size: 0.7rem;
+  color: var(--text-muted);
 }
 
 @media (min-width: 600px) {
